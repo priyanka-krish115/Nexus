@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Context-Aware Executive Assistant</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0f172a;
+            color: #e2e8f0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            padding: 20px 30px;
+            border-bottom: 1px solid #334155;
+            text-align: center;
+        }
+        .header h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #f1f5f9;
+            margin-bottom: 6px;
+        }
+        .header p {
+            font-size: 0.85rem;
+            color: #94a3b8;
+        }
+
+        /* Data source badges */
+        .sources-bar {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            padding: 12px 20px;
+            background: #1e293b;
+            border-bottom: 1px solid #334155;
+            flex-wrap: wrap;
+        }
+        .source-badge {
+            font-size: 0.75rem;
+            padding: 5px 14px;
+            border-radius: 20px;
+            background: #334155;
+            color: #94a3b8;
+            border: 1px solid #475569;
+        }
+        .source-badge.active {
+            background: #1d4ed8;
+            color: #fff;
+            border-color: #3b82f6;
+        }
+
+        /* Chat area */
+        .chat-container {
+            flex: 1;
+            overflow-y: auto;
+            padding: 24px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            max-width: 900px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .message {
+            max-width: 85%;
+            padding: 14px 18px;
+            border-radius: 16px;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            animation: fadeIn 0.3s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .message.user {
+            align-self: flex-end;
+            background: #1d4ed8;
+            color: #fff;
+            border-bottom-right-radius: 4px;
+        }
+
+        .message.assistant {
+            align-self: flex-start;
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-bottom-left-radius: 4px;
+        }
+
+        .message .tools-label {
+            font-size: 0.75rem;
+            color: #60a5fa;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .message pre {
+            background: #0f172a;
+            padding: 12px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-size: 0.8rem;
+            margin-top: 8px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            border: 1px solid #334155;
+        }
+
+        .message .source-section {
+            margin-top: 12px;
+            padding-top: 10px;
+            border-top: 1px solid #334155;
+        }
+        .message .source-title {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #60a5fa;
+            margin-bottom: 4px;
+        }
+
+        /* Typing indicator */
+        .typing {
+            align-self: flex-start;
+            padding: 14px 18px;
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 16px;
+            border-bottom-left-radius: 4px;
+        }
+        .typing span {
+            display: inline-block;
+            width: 8px; height: 8px;
+            margin: 0 2px;
+            background: #60a5fa;
+            border-radius: 50%;
+            animation: bounce 1.4s infinite;
+        }
+        .typing span:nth-child(2) { animation-delay: 0.2s; }
+        .typing span:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes bounce {
+            0%, 60%, 100% { transform: translateY(0); }
+            30% { transform: translateY(-8px); }
+        }
+
+        /* Input bar */
+        .input-bar {
+            padding: 16px 20px;
+            background: #1e293b;
+            border-top: 1px solid #334155;
+        }
+        .input-wrapper {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            gap: 10px;
+        }
+        .input-wrapper input {
+            flex: 1;
+            padding: 12px 18px;
+            border-radius: 12px;
+            border: 1px solid #475569;
+            background: #0f172a;
+            color: #e2e8f0;
+            font-size: 0.9rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .input-wrapper input:focus {
+            border-color: #3b82f6;
+        }
+        .input-wrapper input::placeholder {
+            color: #64748b;
+        }
+        .input-wrapper button {
+            padding: 12px 24px;
+            border-radius: 12px;
+            border: none;
+            background: #2563eb;
+            color: #fff;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .input-wrapper button:hover {
+            background: #1d4ed8;
+        }
+        .input-wrapper button:disabled {
+            background: #475569;
+            cursor: not-allowed;
+        }
+
+        /* Sample queries */
+        .samples {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 10px 20px 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+        }
+        .sample-btn {
+            font-size: 0.73rem;
+            padding: 6px 12px;
+            border-radius: 8px;
+            border: 1px solid #475569;
+            background: transparent;
+            color: #94a3b8;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .sample-btn:hover {
+            background: #334155;
+            color: #e2e8f0;
+            border-color: #3b82f6;
+        }
+
+        /* Welcome message */
+        .welcome {
+            text-align: center;
+            padding: 40px 20px;
+            color: #64748b;
+        }
+        .welcome h2 {
+            font-size: 1.2rem;
+            color: #94a3b8;
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>Context-Aware Personal Executive Assistant</h1>
+        <p>Your intelligent Memory Layer across fragmented data sources</p>
+    </div>
+
+    <div class="sources-bar">
+        <span class="source-badge" id="badge-emails">Emails (CSV)</span>
+        <span class="source-badge" id="badge-meeting">Meeting Notes (TXT)</span>
+        <span class="source-badge" id="badge-decisions">Decisions Log (TXT)</span>
+        <span class="source-badge" id="badge-events">Event Tracker (CSV)</span>
+    </div>
+
+    <div class="chat-container" id="chat">
+        <div class="welcome">
+            <h2>Ask me anything about your data</h2>
+            <p>I'll search the right source(s) automatically using tool/function calling.</p>
+        </div>
+    </div>
+
+    <div class="samples">
+        <button class="sample-btn" onclick="askSample(this)">What did we decide about event logistics?</button>
+        <button class="sample-btn" onclick="askSample(this)">What emails did Sarah send about the gala?</button>
+        <button class="sample-btn" onclick="askSample(this)">What happened in the sprint planning meeting?</button>
+        <button class="sample-btn" onclick="askSample(this)">What's the budget status?</button>
+        <button class="sample-btn" onclick="askSample(this)">Who is handling entertainment?</button>
+        <button class="sample-btn" onclick="askSample(this)">What is the remote work policy?</button>
+        <button class="sample-btn" onclick="askSample(this)">Tell me about Acme Corp</button>
+        <button class="sample-btn" onclick="askSample(this)">What are the pending tasks for the gala?</button>
+    </div>
+
+    <div class="input-bar">
+        <div class="input-wrapper">
+            <input type="text" id="queryInput" placeholder="Ask a question... e.g. 'What did we decide about logistics?'" 
+                   onkeydown="if(event.key==='Enter') sendQuery()">
+            <button id="sendBtn" onclick="sendQuery()">Send</button>
+        </div>
+    </div>
+
+    <script>
+        const chat = document.getElementById('chat');
+        const input = document.getElementById('queryInput');
+        const sendBtn = document.getElementById('sendBtn');
+
+        const BADGE_MAP = {
+            'search_emails': 'badge-emails',
+            'search_meeting_notes': 'badge-meeting',
+            'search_decisions_log': 'badge-decisions',
+            'search_event_planning': 'badge-events',
+        };
+
+        function clearBadges() {
+            document.querySelectorAll('.source-badge').forEach(b => b.classList.remove('active'));
+        }
+
+        function highlightBadges(tools) {
+            clearBadges();
+            tools.forEach(t => {
+                const el = document.getElementById(BADGE_MAP[t]);
+                if (el) el.classList.add('active');
+            });
+        }
+
+        function addMessage(text, role, toolsUsed) {
+            // Remove welcome message if present
+            const welcome = chat.querySelector('.welcome');
+            if (welcome) welcome.remove();
+
+            const div = document.createElement('div');
+            div.className = `message ${role}`;
+
+            if (role === 'assistant' && toolsUsed && toolsUsed.length > 0) {
+                const toolLabel = document.createElement('div');
+                toolLabel.className = 'tools-label';
+                const toolNames = toolsUsed.map(t => t.replace('search_', '')).join(', ');
+                toolLabel.textContent = `Tools used: ${toolNames}`;
+                div.appendChild(toolLabel);
+            }
+
+            const content = document.createElement('pre');
+            content.textContent = text;
+            div.appendChild(content);
+
+            chat.appendChild(div);
+            chat.scrollTop = chat.scrollHeight;
+        }
+
+        function showTyping() {
+            const div = document.createElement('div');
+            div.className = 'typing';
+            div.id = 'typing-indicator';
+            div.innerHTML = '<span></span><span></span><span></span>';
+            chat.appendChild(div);
+            chat.scrollTop = chat.scrollHeight;
+        }
+
+        function hideTyping() {
+            const el = document.getElementById('typing-indicator');
+            if (el) el.remove();
+        }
+
+        async function sendQuery() {
+            const query = input.value.trim();
+            if (!query) return;
+
+            input.value = '';
+            sendBtn.disabled = true;
+            addMessage(query, 'user');
+            showTyping();
+
+            try {
+                const res = await fetch('/ask', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ query }),
+                });
+                const data = await res.json();
+
+                hideTyping();
+                highlightBadges(data.tools_used || []);
+                addMessage(data.answer, 'assistant', data.tools_used);
+            } catch (err) {
+                hideTyping();
+                addMessage('Error: Could not reach the server.', 'assistant');
+            }
+
+            sendBtn.disabled = false;
+            input.focus();
+        }
+
+        function askSample(btn) {
+            input.value = btn.textContent;
+            sendQuery();
+        }
+
+        input.focus();
+    </script>
+</body>
+</html>

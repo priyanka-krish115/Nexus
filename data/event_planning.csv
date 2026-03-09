@@ -1,0 +1,11 @@
+task,assigned_to,status,deadline,budget,notes
+Venue Booking,Sarah,Completed,2026-02-15,$5000,Grand Hyatt ballroom confirmed for March 28
+Catering,Sarah,Completed,2026-02-20,$3500,FreshBite — 3-course dinner for ~250 guests
+AV Equipment,Priya,Completed,2026-02-14,$2500,SoundPro — projector + mics + speakers
+Guest Invitations,Priya,Completed,2026-02-18,$200,Eventbrite — 245 RSVPs as of March 5
+Entertainment - Band,Mike,Completed,2026-03-01,$1800,Jazz band 'Blue Notes' — 8 PM to 10 PM
+Entertainment - Photo Booth,Mike,Completed,2026-03-01,$600,4-hour photo booth rental
+Transportation,Sarah,Completed,2026-02-22,$800,2 shuttle buses — office to venue and return
+Decorations,Committee,In Progress,2026-03-15,$1500,Theme: Starlight Elegance — navy blue and gold
+Welcome Speeches,Boss,Not Started,2026-03-20,$0,Opening and closing remarks
+Event Photography,Sarah,Not Started,2026-03-10,$1000,Need to hire professional photographer

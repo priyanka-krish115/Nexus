@@ -1,0 +1,43 @@
+DECISIONS LOG - 2026
+====================
+
+[2026-02-12] DECISION: Annual Gala Venue
+- Decision: Selected Grand Hyatt ballroom for the annual gala on March 28, 2026.
+- Rationale: Best capacity (300 guests), includes valet parking, competitive pricing.
+- Decided by: Team consensus (Sarah, Mike, Priya, David)
+- Budget allocated: $15,000
+
+[2026-02-14] DECISION: AV Equipment Vendor
+- Decision: Selected SoundPro for AV services at the gala.
+- Rationale: Best quote at $2,500 for complete setup (projector, mics, speakers).
+- Decided by: Priya, approved by Sarah
+
+[2026-02-18] DECISION: Entertainment for Gala
+- Decision: Hired jazz band 'Blue Notes' ($1,800) and photo booth vendor ($600).
+- Rationale: Live music preferred over DJ per team vote. Photo booth adds engagement.
+- Decided by: Mike, approved by team
+
+[2026-02-20] DECISION: Remote Work Policy
+- Decision: Updated to 3 days in-office (Mon/Tue/Thu), 2 days remote (Wed/Fri).
+- Rationale: Balance collaboration with flexibility. Aligns with industry trends.
+- Decided by: HR and Management
+
+[2026-02-22] DECISION: Gala Transportation
+- Decision: Arranged 2 shuttle buses from office to venue and back.
+- Rationale: Ensures safe, convenient transport for attendees. Cost-effective at $800.
+- Decided by: Sarah
+
+[2026-02-26] DECISION: Gala Decoration Theme
+- Decision: "Starlight Elegance" — navy blue and gold color scheme.
+- Rationale: Elegant, professional, and aligns with company branding.
+- Decided by: Sarah, Priya, Mike
+
+[2026-03-02] DECISION: Product Launch Date
+- Decision: New product launches April 15, 2026.
+- Rationale: Allows sufficient time for beta testing (complete by March 20) and marketing prep.
+- Decided by: Priya and Product Team
+
+[2026-03-03] DECISION: Acme Corp Pricing Strategy
+- Decision: Propose Premium tier ($50K/year) to Acme Corp with 70/30 revenue sharing.
+- Rationale: Acme's requirements align with Premium features. 2-year deal projection: $500K.
+- Decided by: Boss, Sarah, Mike

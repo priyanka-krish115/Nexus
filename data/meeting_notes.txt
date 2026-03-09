@@ -1,0 +1,87 @@
+============================================
+MEETING NOTES - Team Sync - February 12, 2026
+============================================
+Attendees: Sarah, Mike, Priya, David
+Duration: 45 minutes
+
+Agenda:
+1. Annual Gala Planning
+2. Q1 Goals Review
+3. Client Updates
+
+Discussion:
+- Sarah presented three venue options for the annual gala. After discussion, the team decided on Grand Hyatt due to capacity (300 guests) and included valet parking.
+- Budget for the gala was set at $15,000. Sarah to manage the overall logistics.
+- Priya volunteered to handle digital invitations via Eventbrite and coordinate with the AV vendor.
+- Mike will arrange entertainment — looking into live band options and a photo booth.
+
+Action Items:
+- Sarah: Confirm venue booking by Feb 15
+- Priya: Get AV quotes by Feb 14
+- Mike: Shortlist entertainment options by Feb 18
+- David: Design the event invitation template
+
+============================================
+MEETING NOTES - Sprint Planning - February 19, 2026
+============================================
+Attendees: Priya, David, Engineering Team
+Duration: 1 hour
+
+Agenda:
+1. Sprint 12 Retrospective
+2. Sprint 13 Planning
+3. Product Launch Prep
+
+Discussion:
+- Sprint 12 completed 85% of planned story points. Two carry-over items: API rate limiting and dashboard charts.
+- Sprint 13 priorities: Complete carry-overs, implement user authentication v2, and begin beta testing framework.
+- Product launch target is April 15. Beta testing must be wrapped up by March 20.
+- David raised concerns about QA bandwidth — decided to bring in a contract QA resource for March.
+
+Action Items:
+- Priya: Finalize Sprint 13 backlog
+- David: Interview contract QA candidates
+- Team: Daily standups at 9:30 AM
+
+============================================
+MEETING NOTES - Event Logistics Deep Dive - February 26, 2026
+============================================
+Attendees: Sarah, Priya, Mike
+Duration: 30 minutes
+
+Agenda:
+1. Transportation Plan
+2. Entertainment Confirmation
+3. Decoration Theme
+
+Discussion:
+- Sarah confirmed shuttle bus arrangement: 2 buses, pickup at 6 PM and 6:30 PM from office, return at 11 PM and 11:30 PM. Total cost $800.
+- Mike reported that the jazz band 'Blue Notes' is available for $1,800. Photo booth vendor quoted $600. Both approved.
+- Decoration theme decided: "Starlight Elegance" — navy blue and gold color scheme. Decoration committee to meet on March 10 for setup planning.
+- Priya reported 180 RSVPs received so far with 2 weeks still to go. Expected final count: ~250.
+
+Action Items:
+- Sarah: Confirm shuttle booking
+- Mike: Sign contracts with band and photo booth vendor
+- Priya: Send reminder invitations to non-respondents
+
+============================================
+MEETING NOTES - Client Strategy - March 3, 2026
+============================================
+Attendees: Sarah, Boss, Mike
+Duration: 1 hour
+
+Agenda:
+1. Acme Corp Partnership Proposal
+2. Pricing Strategy
+
+Discussion:
+- Acme Corp meeting scheduled for March 5 at 2 PM. Sarah will lead the presentation.
+- Proposed partnership: 2-year deal, revenue sharing model (70/30 split in our favor).
+- Pricing: Premium tier at $50K/year, Standard at $30K/year. Recommending Premium to Acme based on their requirements.
+- Boss emphasized the importance of this deal — could bring in $500K over the contract period.
+
+Action Items:
+- Sarah: Finalize presentation deck by March 4
+- Mike: Prepare financial projections
+- Boss: Brief the executive team
